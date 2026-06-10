@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["skialayout"],
+  "ios": {
+    "iosModuleName": "SkiaLayout"
+  },
+  "android": {
+    "androidNamespace": ["skialayout"],
+    "androidCxxLibName": "skialayout"
+  },
+  "autolinking": {
+    "SkiaLayout": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "SkiaLayout"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "SkiaLayout"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
