@@ -8,11 +8,16 @@ set(CMAKE_CXX_STANDARD 20)
 # Define C++ library and add all sources
 add_library(${PACKAGE_NAME} SHARED src/main/cpp/cpp-adapter.cpp)
 
-# Add Nitrogen specs :)
-include(${CMAKE_SOURCE_DIR}/../nitrogen/generated/android/skialayout+autolinking.cmake)
-
 # Set up local includes
 include_directories("src/main/cpp" "../cpp")
+
+# Links RN (ReactAndroid::reactnative, includes Yoga) + NitroModules
+include(${CMAKE_SOURCE_DIR}/../nitrogen/generated/android/skialayout+autolinking.cmake)
+
+# Yoga headers from React Native's bundled fork (RN 0.76+)
+if(DEFINED REACT_NATIVE_DIR)
+  target_include_directories(${PACKAGE_NAME} PRIVATE "${REACT_NATIVE_DIR}/ReactCommon/yoga")
+endif()
 
 find_library(LOG_LIB log)
 

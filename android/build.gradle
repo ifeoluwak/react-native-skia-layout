@@ -1,3 +1,18 @@
+def findReactNativeDirectory() {
+  def searchDir = rootDir
+  while (searchDir != null) {
+    def candidate = new File(searchDir, "node_modules/react-native")
+    if (candidate.exists()) {
+      return candidate
+    }
+    searchDir = searchDir.parentFile
+  }
+
+  throw new GradleException("[SkiaLayout] Could not find react-native in node_modules.")
+}
+
+def reactNativeRootDir = findReactNativeDirectory()
+
 buildscript {
   ext.SkiaLayout = [
     kotlinVersion: "2.0.21",
@@ -49,7 +64,9 @@ android {
     externalNativeBuild {
       cmake {
         cppFlags "-frtti -fexceptions -Wall -fstack-protector-all"
-        arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        arguments "-DANDROID_STL=c++_shared",
+                  "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
+                  "-DREACT_NATIVE_DIR=${reactNativeRootDir}"
         abiFilters (*reactNativeArchitectures())
 
         buildTypes {

@@ -9,13 +9,9 @@
   },
   "autolinking": {
     "SkiaLayout": {
-      "ios": {
-        "language": "swift",
-        "implementationClassName": "SkiaLayout"
-      },
-      "android": {
-        "language": "kotlin",
-        "implementationClassName": "SkiaLayout"
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridSkiaLayout"
       }
     }
   },

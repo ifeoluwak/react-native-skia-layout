@@ -71,6 +71,7 @@
     "@react-native/eslint-config": "0.85.0",
     "@react-native/jest-preset": "0.85.0",
     "@release-it/conventional-changelog": "^11.0.1",
+    "@shopify/react-native-skia": "*",
     "@types/react": "^19.2.0",
     "commitlint": "^21.0.2",
     "del-cli": "^7.0.0",
@@ -91,8 +92,9 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
+    "@shopify/react-native-skia": "*",
     "react": "*",
-    "react-native": "*",
+    "react-native": ">=0.76.0",
     "react-native-nitro-modules": "^0.35.9"
   },
   "workspaces": [

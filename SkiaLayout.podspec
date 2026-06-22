@@ -10,7 +10,11 @@ Pod::Spec.new do |s|
   s.license      = package["license"]
   s.authors      = package["author"]
 
-  s.platforms    = { :ios => min_ios_version_supported }
+  # Swift/C++ interop (via NitroModules) requires iOS 16+ (CxxStdlib).
+  s.platforms    = { :ios => '16.0' }
+  s.pod_target_xcconfig = {
+    'IPHONEOS_DEPLOYMENT_TARGET' => '16.0',
+  }
   s.source       = { :git => "https://github.com/ifeoluwak/react-native-skia-layout.git", :tag => "#{s.version}" }
 
   s.source_files = [
@@ -21,6 +25,8 @@ Pod::Spec.new do |s|
 
   s.dependency 'React-jsi'
   s.dependency 'React-callinvoker'
+
+  s.dependency 'Yoga'
 
   load 'nitrogen/generated/ios/SkiaLayout+autolinking.rb'
   add_nitrogen_files(s)
