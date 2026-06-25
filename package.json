@@ -1,7 +1,7 @@
 {
   "name": "react-native-skia-layout",
   "version": "0.1.0",
-  "description": "Skia Flex Layout",
+  "description": "Bring Flexbox layouts, positioning, and sizing to React Native Skia using Yoga.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -46,7 +46,17 @@
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "flexbox",
+    "layout",
+    "positioning",
+    "sizing",
+    "yoga",
+    "react-native-skia",
+    "skia",
+    "skia-layout",
+    "skia-flexbox",
+    "nitro"
   ],
   "repository": {
     "type": "git",

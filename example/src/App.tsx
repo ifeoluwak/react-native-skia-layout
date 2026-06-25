@@ -159,14 +159,13 @@ const ColumnBox = () => {
         // left={10}
         // top={-10}
       >
-        <LayoutCircle r={10} color="blue" debug />
+        <LayoutCircle r={10} color="blue" />
         <LayoutOval width={45} height={65} color="green" debug />
         <LayoutPoints
           points={[vec(0, 0), vec(66, 66)]}
           color="lightblue"
           mode="lines"
           strokeWidth={4}
-          debug
         />
         <LayoutRoundedRect width={40} height={40} color="red" r={10} />
       </FlexLayout>
@@ -189,8 +188,8 @@ const RowColumnBox = () => {
         // left={10}
         // top={-10}
       >
-        <LayoutCircle r={10} color="blue" debug />
-        <LayoutOval width={45} height={65} color="green" debug />
+        <LayoutCircle r={10} color="blue" />
+        <LayoutOval width={45} height={65} color="green" />
         <FlexLayout
           direction="row"
           justifyContent={JustifyContentType.SPACE_BETWEEN}
@@ -201,7 +200,6 @@ const RowColumnBox = () => {
           // padding={{ left: 10, right: 10 }}
           // margin={{ top: 10 }}
           // flexGrow={1}
-          debug
         >
           <LayoutRoundedRect width={40} height={40} color="red" r={10} />
           <LayoutRoundedRect width={40} height={40} color="red" r={10} />
@@ -237,7 +235,6 @@ const RowWrapBox = () => {
         // padding={{ left: 10, right: 10 }}
         // margin={{ top: 10 }}
         // flexGrow={1}
-        debug
       >
         <LayoutRoundedRect width={40} height={40} color="red" r={10} />
         <LayoutRoundedRect width={40} height={40} color="red" r={10} />

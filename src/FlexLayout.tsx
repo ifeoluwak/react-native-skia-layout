@@ -26,7 +26,7 @@ export default function FlexLayout({
   margin,
   position,
   debug = false,
-  debugColor = 'rgba(255,0,0,0.2)',
+  debugColor,
   children,
 }: ContainerLayoutProps & { children: ReactNode } & {
   debug?: boolean;
