@@ -33,6 +33,7 @@ export default function LayoutCircle(
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {

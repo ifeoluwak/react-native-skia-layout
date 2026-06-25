@@ -25,6 +25,7 @@ export default function LayoutImage(
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {

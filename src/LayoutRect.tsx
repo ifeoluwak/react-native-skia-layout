@@ -20,6 +20,7 @@ export default function LayoutRect(
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {

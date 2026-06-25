@@ -7,6 +7,10 @@ namespace margelo::nitro::skialayout {
         rootNode = YGNodeNew();
         YGNodeStyleSetFlexDirection(rootNode, YGFlexDirectionColumn);
     }
+
+    HybridSkiaNode::~HybridSkiaNode() {
+        YGNodeFree(rootNode);
+    }
     
     void HybridSkiaNode::insertChild(const std::shared_ptr<HybridSkiaNodeSpec>& child) {
         auto node = std::dynamic_pointer_cast<HybridSkiaNode>(child);

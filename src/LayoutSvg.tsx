@@ -25,6 +25,7 @@ export default function LayoutSvg(
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {

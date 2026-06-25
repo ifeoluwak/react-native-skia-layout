@@ -33,6 +33,7 @@ export default function LayoutPoints(
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {
@@ -83,7 +84,7 @@ export default function LayoutPoints(
     return null;
   }
 
-  console.log('layout version', version);
+  // console.log('layout version', version);
 
   // console.log('layout path', layout);
 

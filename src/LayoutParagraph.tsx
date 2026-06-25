@@ -1,8 +1,10 @@
 import {
   Group,
   Paragraph,
+  Rect,
   Skia,
   TextAlign,
+  type SkParagraph,
   type SkParagraphBuilder,
   type SkParagraphStyle,
   type SkTextStyle,
@@ -19,68 +21,188 @@ import {
   verticalInset,
 } from './helpers';
 
-export default function LayoutParagraph(
+const INTRINSIC_MEASURE_WIDTH = 100_000;
+
+type ParagraphMeasurement = {
+  paragraph: SkParagraph;
+  borderBoxWidth: number;
+  contentWidth: number;
+  height: number;
+  useFlexWidth: boolean;
+};
+
+function buildParagraph(
+  text: string,
+  paraStyle: SkParagraphStyle | undefined,
+  textStyle: SkTextStyle | undefined,
+  customFont: SkTypefaceFontProvider | undefined
+): SkParagraph {
+  let builder: SkParagraphBuilder;
+  if (customFont) {
+    builder = Skia.ParagraphBuilder.Make(
+      paraStyle ?? { textAlign: TextAlign.Left },
+      customFont
+    );
+  } else {
+    builder = Skia.ParagraphBuilder.Make(
+      paraStyle ?? { textAlign: TextAlign.Left }
+    );
+  }
+
+  return builder
+    .pushStyle(textStyle ?? {})
+    .addText(text)
+    .build();
+}
+
+function measureParagraph(
+  text: string,
+  paraStyle: SkParagraphStyle | undefined,
+  textStyle: SkTextStyle | undefined,
+  customFont: SkTypefaceFontProvider | undefined,
+  borderBoxWidth: number,
+  padH: number,
+  padV: number
+): ParagraphMeasurement {
+  const paragraph = buildParagraph(text, paraStyle, textStyle, customFont);
+  const contentWidth = Math.max(0, borderBoxWidth - padH);
+
+  if (contentWidth > 0) {
+    paragraph.layout(contentWidth);
+  }
+
+  return {
+    paragraph,
+    borderBoxWidth,
+    contentWidth,
+    height: paragraph.getHeight() + padV,
+    useFlexWidth: false,
+  };
+}
+
+function measureShrinkWrap(
+  text: string,
+  paraStyle: SkParagraphStyle | undefined,
+  textStyle: SkTextStyle | undefined,
+  customFont: SkTypefaceFontProvider | undefined,
+  padH: number,
+  padV: number,
+  parentWidth: number
+): ParagraphMeasurement {
+  const paragraph = buildParagraph(text, paraStyle, textStyle, customFont);
+  paragraph.layout(INTRINSIC_MEASURE_WIDTH);
+
+  // has to be max of parent width
+  const contentWidth = Math.min(parentWidth, paragraph.getLongestLine());
+  const borderBoxWidth = contentWidth + padH;
+
+  return {
+    paragraph,
+    borderBoxWidth,
+    contentWidth,
+    height: paragraph.getHeight() + padV,
+    useFlexWidth: false,
+  };
+}
+
+export default function LayoutParagraph2(
   props: {
     text: string;
     paraStyle?: SkParagraphStyle;
     textStyle?: SkTextStyle;
     customFont?: SkTypefaceFontProvider;
-  } & Omit<NodeLayoutProps, 'flexGrow' | 'flexShrink' | 'flexBasis'>
+  } & Omit<NodeLayoutProps, 'flexGrow' | 'flexShrink' | 'flexBasis'> & {
+      debug?: boolean;
+      debugColor?: string;
+    }
 ) {
-  const { ref, requestLayout } = useContext(LayoutContext);
+  const { ref, requestLayout, version } = useContext(LayoutContext);
   const self = useMemo(() => skiaLayoutNative.createNode(), []);
 
   const parentWidth = ref?.getComputedLayout().width ?? 0;
+  const allocatedWidth = self.getComputedLayout().width;
 
-  // Text lays out in the content box: parent minus margin (outside) and padding (inside).
-  const borderBoxWidth = parentWidth;
-  const contentWidth = borderBoxWidth - horizontalInset(props.padding); // where to draw the text
-  const paddingLeft =
-    typeof props.padding === 'number'
-      ? props.padding
-      : (props.padding?.left ?? 0);
-  const paddingTop =
-    typeof props.padding === 'number'
-      ? props.padding
-      : (props.padding?.top ?? 0);
+  const padH = horizontalInset(props.padding);
+  const padV = verticalInset(props.padding);
+  const paddingBox = resolveBoxLayout(props.padding ?? 0);
+  const paddingLeft = paddingBox.left ?? 0;
+  const paddingTop = paddingBox.top ?? 0;
 
-  const paragraph = useMemo(() => {
-    if (contentWidth <= 0) {
-      return null;
-    }
+  const measurement = useMemo((): ParagraphMeasurement | null => {
+    const { text, paraStyle, textStyle, customFont, width, flex } = props;
 
-    let resolvedParagraph: SkParagraphBuilder | null = null;
-    if (props.customFont) {
-      resolvedParagraph = Skia.ParagraphBuilder.Make(
-        props.paraStyle ?? { textAlign: TextAlign.Left },
-        props.customFont
-      );
-    } else {
-      resolvedParagraph = Skia.ParagraphBuilder.Make(
-        props.paraStyle ?? { textAlign: TextAlign.Left }
+    if (width !== undefined) {
+      return measureParagraph(
+        text,
+        paraStyle,
+        textStyle,
+        customFont,
+        width,
+        padH,
+        padV
       );
     }
 
-    const para = resolvedParagraph
-      .pushStyle(props.textStyle ?? {})
-      .addText(props.text)
-      .build();
+    if (flex !== undefined) {
+      if (allocatedWidth <= 0) {
+        return null;
+      }
 
-    para.layout(contentWidth);
-    return para;
-  }, [
-    contentWidth,
-    props.paraStyle,
-    props.text,
-    props.textStyle,
-    props.customFont,
-  ]);
+      return {
+        ...measureParagraph(
+          text,
+          paraStyle,
+          textStyle,
+          customFont,
+          allocatedWidth,
+          padH,
+          padV
+        ),
+        useFlexWidth: true,
+      };
+    }
+
+    if (allocatedWidth > 0) {
+      return measureParagraph(
+        text,
+        paraStyle,
+        textStyle,
+        customFont,
+        allocatedWidth,
+        padH,
+        padV
+      );
+    }
+
+    if (parentWidth > 0) {
+      return measureParagraph(
+        text,
+        paraStyle,
+        textStyle,
+        customFont,
+        parentWidth,
+        padH,
+        padV
+      );
+    }
+
+    return measureShrinkWrap(
+      text,
+      paraStyle,
+      textStyle,
+      customFont,
+      padH,
+      padV,
+      parentWidth
+    );
+  }, [allocatedWidth, parentWidth, padH, padV, props]);
 
   useLayoutEffect(() => {
     if (ref) {
       ref.insertChild(self);
       requestLayout();
     }
+    return () => ref?.removeChild(self);
   }, [self, ref, requestLayout]);
 
   useLayoutEffect(() => {
@@ -88,17 +210,20 @@ export default function LayoutParagraph(
       return;
     }
 
-    if (paragraph) {
-      self.setWidth(borderBoxWidth);
-      self.setHeight(paragraph.getHeight() + verticalInset(props.padding)); // verticalInset is needed to account for the padding
-    }
-
     if (props.flex !== undefined) {
       self.setFlex(props.flex);
     }
 
+    if (measurement) {
+      if (!measurement.useFlexWidth) {
+        self.setWidth(measurement.borderBoxWidth);
+      }
+    //   console.log('setting height --->', measurement.height);
+      self.setHeight(measurement.height);
+    }
+
     if (props.padding !== undefined) {
-      self.setLayoutPadding(resolveBoxLayout(props.padding)); // optional, won't change anything visually
+      self.setLayoutPadding(resolveBoxLayout(props.padding));
     }
     if (props.margin !== undefined) {
       self.setLayoutMargin(resolveBoxLayout(props.margin));
@@ -120,23 +245,42 @@ export default function LayoutParagraph(
     }
 
     requestLayout();
-  }, [self, props, paragraph, borderBoxWidth, requestLayout]);
+  }, [self, props, measurement, requestLayout]);
 
-  const layout = self?.getComputedLayout() ?? {
+  const layout = self.getComputedLayout() ?? {
     x: 0,
     y: 0,
     width: 0,
     height: 0,
   };
 
+//   console.log('measurement', measurement);
+
+  if (!measurement || version === 0) {
+    return null;
+  }
+
   return (
     <Group transform={[{ translateX: layout.x }, { translateY: layout.y }]}>
-      <Paragraph
-        paragraph={paragraph}
-        x={paddingLeft} // yoga cannot handle padding visually, so we need to subtract the padding from the x coordinate
-        y={paddingTop}
-        width={contentWidth}
-      />
+      {props.debug && (
+        <Rect
+          x={0}
+          y={0}
+          width={layout.width}
+          height={layout.height}
+          color={props.debugColor ?? 'rgba(255,0,0,0.2)'}
+          style="stroke"
+          strokeWidth={1}
+        />
+      )}
+      {measurement && (
+        <Paragraph
+          paragraph={measurement.paragraph}
+          x={paddingLeft}
+          y={paddingTop}
+          width={measurement.contentWidth}
+        />
+      )}
     </Group>
   );
 }

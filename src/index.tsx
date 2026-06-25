@@ -8,7 +8,6 @@ import LayoutOval from './LayoutOval';
 import LayoutImage from './LayoutImage';
 import LayoutSvg from './LayoutSvg';
 import LayoutParagraph from './LayoutParagraph';
-import LayoutParagraph2 from './LayoutParagraph2';
 import LayoutText from './LayoutText';
 
 export {
@@ -22,6 +21,5 @@ export {
   LayoutImage,
   LayoutSvg,
   LayoutParagraph,
-  LayoutParagraph2,
   LayoutText,
 };

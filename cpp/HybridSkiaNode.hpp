@@ -6,6 +6,7 @@ namespace margelo::nitro::skialayout {
     class HybridSkiaNode: public HybridSkiaNodeSpec {
         public:
             HybridSkiaNode();
+            ~HybridSkiaNode();
 
             YGNodeRef rootNode;
 
