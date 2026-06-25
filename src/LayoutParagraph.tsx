@@ -218,7 +218,6 @@ export default function LayoutParagraph2(
       if (!measurement.useFlexWidth) {
         self.setWidth(measurement.borderBoxWidth);
       }
-    //   console.log('setting height --->', measurement.height);
       self.setHeight(measurement.height);
     }
 
@@ -254,8 +253,6 @@ export default function LayoutParagraph2(
     height: 0,
   };
 
-//   console.log('measurement', measurement);
-
   if (!measurement || version === 0) {
     return null;
   }
@@ -268,7 +265,7 @@ export default function LayoutParagraph2(
           y={0}
           width={layout.width}
           height={layout.height}
-          color={props.debugColor ?? 'rgba(255,0,0,0.2)'}
+          color={props.debugColor}
           style="stroke"
           strokeWidth={1}
         />

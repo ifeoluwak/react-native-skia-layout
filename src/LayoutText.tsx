@@ -1,4 +1,4 @@
-import { Group, Text, type TextProps } from '@shopify/react-native-skia';
+import { Group, Rect, Text, type TextProps } from '@shopify/react-native-skia';
 import { useContext, useLayoutEffect, useMemo } from 'react';
 import { skiaLayoutNative } from './SkiaLayout.native';
 import { LayoutContext } from './LayoutContext';
@@ -10,7 +10,7 @@ export default function LayoutText(
     Omit<
       NodeLayoutProps,
       'width' | 'height' | 'padding' | 'flexGrow' | 'flexShrink' | 'flexBasis'
-    >
+    > & { debug?: boolean; debugColor?: string }
 ) {
   const { ref, requestLayout, version } = useContext(LayoutContext);
   const self = useMemo(() => skiaLayoutNative.createNode(), []);
@@ -70,10 +70,19 @@ export default function LayoutText(
     return null;
   }
 
-  // console.log('layout text ---', layout);
-
   return (
     <Group transform={[{ translateX: layout.x }, { translateY: layout.y }]}>
+      {props.debug && (
+        <Rect
+          x={0}
+          y={0}
+          width={layout.width}
+          height={layout.height}
+          color={props.debugColor}
+          style="stroke"
+          strokeWidth={1}
+        />
+      )}
       <Text {...props} x={0} y={layout.height} />
     </Group>
   );

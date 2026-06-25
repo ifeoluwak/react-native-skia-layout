@@ -70,9 +70,14 @@ const ContentBox = () => {
     fontStyle: 'italic',
     fontWeight: 'bold',
   };
+  // @ts-ignore
   const font = matchFont(fontStyle);
   return (
-    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'grey' }}>
+    <FlexCanvas
+      width={340}
+      height={400}
+      style={{ backgroundColor: 'lightblue' }}
+    >
       <FlexLayout direction="column" flex={1} gap={10}>
         <LayoutParagraph text="Hello, world!" />
         <LayoutParagraph
@@ -87,7 +92,7 @@ const ContentBox = () => {
           // padding={10}
           // padding={{ left: 10, top: 20 }}
         />
-        <LayoutText text="quick brown fox" font={font} />
+        <LayoutText text="quick brown fox" font={font} debug />
         <LayoutText
           text="The quick brown fox jumps over the lazy dog"
           font={font}
@@ -102,7 +107,7 @@ const ContentBox = () => {
 
 const RowBox = () => {
   return (
-    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'gold' }}>
+    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'coral' }}>
       <FlexLayout
         direction="row"
         justifyContent={JustifyContentType.SPACE_BETWEEN}
@@ -136,7 +141,11 @@ const RowBox = () => {
 
 const ColumnBox = () => {
   return (
-    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'indigo' }}>
+    <FlexCanvas
+      width={340}
+      height={400}
+      style={{ backgroundColor: 'lavender' }}
+    >
       <FlexLayout
         direction="column"
         justifyContent={JustifyContentType.CENTER}
@@ -150,7 +159,6 @@ const ColumnBox = () => {
         // left={10}
         // top={-10}
       >
-        {/* <LayoutCircle r={10} color="red" debug /> */}
         <LayoutCircle r={10} color="blue" debug />
         <LayoutOval width={45} height={65} color="green" debug />
         <LayoutPoints
@@ -181,7 +189,6 @@ const RowColumnBox = () => {
         // left={10}
         // top={-10}
       >
-        {/* <LayoutCircle r={10} color="red" debug /> */}
         <LayoutCircle r={10} color="blue" debug />
         <LayoutOval width={45} height={65} color="green" debug />
         <FlexLayout
@@ -198,7 +205,6 @@ const RowColumnBox = () => {
         >
           <LayoutRoundedRect width={40} height={40} color="red" r={10} />
           <LayoutRoundedRect width={40} height={40} color="red" r={10} />
-          {/* <LayoutRoundedRect width={300} height={40} color="red" r={10} /> */}
           <LayoutRoundedRect rect={rrct} color="lightblue" />
           <LayoutPoints
             points={[vec(0, 0), vec(66, 66)]}
@@ -235,7 +241,6 @@ const RowWrapBox = () => {
       >
         <LayoutRoundedRect width={40} height={40} color="red" r={10} />
         <LayoutRoundedRect width={40} height={40} color="red" r={10} />
-        {/* <LayoutRoundedRect width={300} height={40} color="red" r={10} /> */}
         <LayoutRoundedRect rect={rrct} color="lightblue" />
         <LayoutPoints
           points={[vec(0, 0), vec(66, 66)]}
@@ -260,7 +265,7 @@ const RowWrapBox = () => {
 
 const AbsoluteBox = () => {
   return (
-    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'gold' }}>
+    <FlexCanvas width={340} height={400} style={{ backgroundColor: 'skyblue' }}>
       <FlexLayout
         direction="row"
         // justifyContent={JustifyContentType.FLEX_START}

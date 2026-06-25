@@ -22,26 +22,11 @@ export default function FlexCanvas(
       scheduledRef.current = false;
 
       if (self) {
-        console.log('calculateLayout called');
         skiaLayoutNative.calculateLayout(self);
       }
 
       forceUpdate((v) => v + 1);
     });
-
-    // queueMicrotask(() => {
-    //   scheduledRef.current = false;
-
-    //   if (self) {
-    //     console.log('calculateLayout called');
-    //     skiaLayoutNative.calculateLayout(self);
-    //   }
-
-    //   forceUpdate((v) => {
-    //     console.log('forceUpdate called', v);
-    //     return v + 1;
-    //   });
-    // });
   }, [self]);
 
   useLayoutEffect(() => {
@@ -52,20 +37,8 @@ export default function FlexCanvas(
   }, [self, props.width, props.height]);
 
   const register = useCallback((node: SkiaNode, parent: SkiaNode) => {
-    // console.log('git here 1111');
     parent.insertChild(node);
   }, []);
-
-  // console.log('rootRef', rootRef.current);
-
-  // const layout = self?.getComputedLayout() ?? {
-  //   x: 0,
-  //   y: 0,
-  //   width,
-  //   height,
-  // };
-
-  // console.log('layout --->', children);
 
   return (
     <Canvas {...props}>

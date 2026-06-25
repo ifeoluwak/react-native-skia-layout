@@ -34,7 +34,6 @@ export default function FlexLayout({
 }) {
   const { ref, requestLayout, version } = useContext(LayoutContext);
   const self = useMemo(() => skiaLayoutNative.createNode(), []);
-  // console.log('self in flex direction', self);
 
   useLayoutEffect(() => {
     if (ref) {
@@ -130,8 +129,6 @@ export default function FlexLayout({
   ]);
 
   const layout = self?.getComputedLayout();
-
-  // console.log('flex direction', layout);
 
   return (
     <Group transform={[{ translateX: layout?.x }, { translateY: layout?.y }]}>

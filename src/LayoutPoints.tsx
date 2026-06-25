@@ -84,10 +84,6 @@ export default function LayoutPoints(
     return null;
   }
 
-  // console.log('layout version', version);
-
-  // console.log('layout path', layout);
-
   return (
     <Group transform={[{ translateX: layout.x }, { translateY: layout.y }]}>
       {props.debug && (
@@ -96,7 +92,7 @@ export default function LayoutPoints(
           y={0}
           width={layout.width}
           height={layout.height}
-          color={props.debugColor ?? 'rgba(255,0,0,0.2)'}
+          color={props.debugColor}
           style="stroke"
           strokeWidth={1}
         />

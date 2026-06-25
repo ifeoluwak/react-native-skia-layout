@@ -90,7 +90,7 @@ export default function LayoutPath(
           y={0}
           width={layout.width}
           height={layout.height}
-          color={props.debugColor ?? 'rgba(255,0,0,0.2)'}
+          color={props.debugColor}
           style="stroke"
           strokeWidth={1}
         />

@@ -62,8 +62,6 @@ export default function LayoutOval(
     y: 0,
   };
 
-  //   console.log('layout rect', layout);
-
   if (version === 0) {
     return null;
   }
@@ -76,7 +74,7 @@ export default function LayoutOval(
           y={0}
           width={layout.width}
           height={layout.height}
-          color={props.debugColor ?? 'rgba(255,0,0,0.2)'}
+          color={props.debugColor}
           style="stroke"
           strokeWidth={1}
         />
