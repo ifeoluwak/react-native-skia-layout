@@ -3,7 +3,15 @@ import { LayoutContext } from './LayoutContext';
 import { skiaLayoutNative } from './SkiaLayout.native';
 import { Group, Rect } from '@shopify/react-native-skia';
 import type { ContainerLayoutProps } from './props';
-import { resolveBoxLayout, resolvePosition, resolveDirection } from './helpers';
+import {
+  resolveAlignContent,
+  resolveAlignItems,
+  resolveBoxLayout,
+  resolveDirection,
+  resolveJustifyContent,
+  resolvePosition,
+  resolveWrap,
+} from './helpers';
 
 export default function FlexLayout({
   direction = 'row',
@@ -82,16 +90,16 @@ export default function FlexLayout({
         self.setGap(gap);
       }
       if (wrap !== undefined) {
-        self.setWrap(wrap);
+        self.setWrap(resolveWrap(wrap));
       }
       if (justifyContent !== undefined) {
-        self.setJustifyContent(justifyContent);
+        self.setJustifyContent(resolveJustifyContent(justifyContent));
       }
       if (alignContent !== undefined) {
-        self.setAlignContent(alignContent);
+        self.setAlignContent(resolveAlignContent(alignContent));
       }
       if (alignItems !== undefined) {
-        self.setAlignItems(alignItems);
+        self.setAlignItems(resolveAlignItems(alignItems));
       }
       if (padding !== undefined) {
         self.setLayoutPadding(resolveBoxLayout(padding));
@@ -128,7 +136,10 @@ export default function FlexLayout({
     requestLayout,
   ]);
 
-  const layout = self?.getComputedLayout();
+  const layout = self?.getComputedLayout() ?? {
+    x: 0,
+    y: 0,
+  };
 
   return (
     <Group transform={[{ translateX: layout?.x }, { translateY: layout?.y }]}>

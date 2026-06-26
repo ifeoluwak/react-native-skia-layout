@@ -33,8 +33,9 @@ export default function FlexCanvas(
     if (self && props.width && props.height) {
       self.setWidth(props.width);
       self.setHeight(props.height);
+      requestLayout();
     }
-  }, [self, props.width, props.height]);
+  }, [self, props.width, props.height, requestLayout]);
 
   const register = useCallback((node: SkiaNode, parent: SkiaNode) => {
     parent.insertChild(node);

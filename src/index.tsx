@@ -9,6 +9,7 @@ import LayoutImage from './LayoutImage';
 import LayoutSvg from './LayoutSvg';
 import LayoutParagraph from './LayoutParagraph';
 import LayoutText from './LayoutText';
+import LayoutPoints from './LayoutPoints';
 
 export {
   FlexCanvas,
@@ -22,4 +23,5 @@ export {
   LayoutSvg,
   LayoutParagraph,
   LayoutText,
+  LayoutPoints,
 };

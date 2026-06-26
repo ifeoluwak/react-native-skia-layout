@@ -6,7 +6,7 @@ import type { NodeLayoutProps } from './props';
 import { resolveBoxLayout, resolvePosition } from './helpers';
 
 export default function LayoutRect(
-  props: RectProps &
+  props: Exclude<RectProps, 'rect'> &
     Omit<
       NodeLayoutProps,
       'width' | 'height' | 'padding' | 'flexGrow' | 'flexShrink' | 'flexBasis'
@@ -25,14 +25,11 @@ export default function LayoutRect(
 
   useLayoutEffect(() => {
     if (self) {
-      if ('rect' in props) {
-        if (props.rect) {
-          self.setWidth(props.rect.width);
-          self.setHeight(props.rect.height);
-        }
-      } else if ('width' in props || 'height' in props) {
-        if (props.width !== undefined) self.setWidth(props.width);
-        if (props.height !== undefined) self.setHeight(props.height);
+      if ('width' in props && props.width) {
+        self.setWidth(props.width);
+      }
+      if ('height' in props && props.height) {
+        self.setHeight(props.height);
       }
 
       if (props.flex !== undefined) {
@@ -72,7 +69,13 @@ export default function LayoutRect(
 
   return (
     <Group transform={[{ translateX: layout.x }, { translateY: layout.y }]}>
-      <Rect {...props} width={layout.width} height={layout.height} />
+      <Rect
+        {...props}
+        x={0}
+        y={0}
+        width={layout.width}
+        height={layout.height}
+      />
     </Group>
   );
 }

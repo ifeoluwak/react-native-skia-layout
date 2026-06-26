@@ -1,10 +1,9 @@
-import type {
-  AlignContentType,
-  AlignItemsType,
-  BoxLayout,
-  FlexWrapType,
-  JustifyContentType,
-} from './SkiaLayout.nitro';
+export type BoxLayout = {
+  top?: number;
+  left?: number;
+  bottom?: number;
+  right?: number;
+};
 
 export type NodeLayoutProps = {
   flex?: number;
@@ -30,8 +29,21 @@ export type NodeLayoutProps = {
 export type ContainerLayoutProps = NodeLayoutProps & {
   direction?: 'row' | 'column' | 'row-reverse' | 'column-reverse';
   gap?: number;
-  wrap?: FlexWrapType;
-  justifyContent?: JustifyContentType;
-  alignContent?: AlignContentType;
-  alignItems?: AlignItemsType;
+  wrap?: 'nowrap' | 'wrap' | 'wrap-reverse';
+  justifyContent?:
+    | 'flex-start'
+    | 'flex-end'
+    | 'center'
+    | 'space-between'
+    | 'space-around'
+    | 'space-evenly';
+  alignContent?:
+    | 'flex-start'
+    | 'flex-end'
+    | 'center'
+    | 'stretch'
+    | 'space-between'
+    | 'space-around'
+    | 'space-evenly';
+  alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline';
 };

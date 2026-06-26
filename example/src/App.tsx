@@ -11,14 +11,9 @@ import {
   LayoutRoundedRect,
   LayoutSvg,
   LayoutText,
+  LayoutPoints,
 } from 'react-native-skia-layout';
-import {
-  AlignItemsType,
-  FlexWrapType,
-  JustifyContentType,
-} from '../../src/SkiaLayout.nitro';
 import { matchFont, useImage, useSVG, vec } from '@shopify/react-native-skia';
-import LayoutPoints from '../../src/LayoutPoints';
 import { useState } from 'react';
 
 const size = 50;
@@ -110,10 +105,10 @@ const RowBox = () => {
     <FlexCanvas width={340} height={400} style={{ backgroundColor: 'coral' }}>
       <FlexLayout
         direction="row"
-        justifyContent={JustifyContentType.SPACE_BETWEEN}
-        alignItems={AlignItemsType.CENTER}
+        justifyContent="space-between"
+        alignItems="center"
         gap={10}
-        wrap={FlexWrapType.WRAP}
+        wrap="wrap"
       >
         <LayoutCircle r={10} color="red" />
         <LayoutCircle r={10} color="blue" />
@@ -129,11 +124,6 @@ const RowBox = () => {
           color="lightgreen"
           strokeWidth={10}
         />
-        {/* <LayoutPath
-            path="M 37 0 L 48 23 L 73 27 L 55 45 L 59 70 L 37 58 L 14 70 L 18 45 L 0 27 L 25 23 L 37 0 Z"
-            color="purple"
-            strokeWidth={10}
-          /> */}
       </FlexLayout>
     </FlexCanvas>
   );
@@ -148,14 +138,14 @@ const ColumnBox = () => {
     >
       <FlexLayout
         direction="column"
-        justifyContent={JustifyContentType.CENTER}
-        alignItems={AlignItemsType.CENTER}
+        justifyContent="center"
+        alignItems="center"
         gap={10}
         // padding={{ top: 40 }}
-        // wrap={FlexWrapType.WRAP}
+        // wrap="wrap"
         flex={1}
         // flexGrow={1}
-        // position={LayoutPosition.ABSOLUTE}
+        // position="absolute"
         // left={10}
         // top={-10}
       >
@@ -178,7 +168,7 @@ const RowColumnBox = () => {
     <FlexCanvas width={340} height={400} style={{ backgroundColor: 'gold' }}>
       <FlexLayout
         direction="column"
-        justifyContent={JustifyContentType.FLEX_START}
+        justifyContent="flex-start"
         gap={10}
         // padding={{ top: 40 }}
         // wrap={FlexWrapType.WRAP}
@@ -192,10 +182,10 @@ const RowColumnBox = () => {
         <LayoutOval width={45} height={65} color="green" />
         <FlexLayout
           direction="row"
-          justifyContent={JustifyContentType.SPACE_BETWEEN}
-          alignItems={AlignItemsType.CENTER}
+          justifyContent="space-between"
+          alignItems="center"
           flex={1}
-          wrap={FlexWrapType.WRAP}
+          wrap="wrap"
           gap={10}
           // padding={{ left: 10, right: 10 }}
           // margin={{ top: 10 }}
@@ -227,10 +217,10 @@ const RowWrapBox = () => {
     <FlexCanvas width={340} height={400} style={{ backgroundColor: 'gold' }}>
       <FlexLayout
         direction="row"
-        justifyContent={JustifyContentType.SPACE_BETWEEN}
-        alignItems={AlignItemsType.CENTER}
+        justifyContent="space-between"
+        alignItems="center"
         flex={1}
-        wrap={FlexWrapType.WRAP}
+        wrap="wrap"
         gap={10}
         // padding={{ left: 10, right: 10 }}
         // margin={{ top: 10 }}
@@ -265,7 +255,7 @@ const AbsoluteBox = () => {
     <FlexCanvas width={340} height={400} style={{ backgroundColor: 'skyblue' }}>
       <FlexLayout
         direction="row"
-        // justifyContent={JustifyContentType.FLEX_START}
+        // justifyContent="flex-start"
         gap={10}
         flex={1}
       >
