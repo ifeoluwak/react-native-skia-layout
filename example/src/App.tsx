@@ -109,6 +109,8 @@ const RowBox = () => {
         alignItems="center"
         gap={10}
         wrap="wrap"
+        // flex={1}
+        // debug
       >
         <LayoutCircle r={10} color="red" />
         <LayoutCircle r={10} color="blue" />

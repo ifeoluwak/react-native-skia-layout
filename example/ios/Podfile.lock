@@ -2129,7 +2129,7 @@ SPEC CHECKSUMS:
   ReactCodegen: ab01ebfffac5cda9140204eb872ed97c15df225f
   ReactCommon: 47ef95b0920948a0b54d7439f7452501eeeac071
   ReactNativeDependencies: d9a5ad1fc6ea4985b9da4ffd0239bee27b5dd044
-  SkiaLayout: 340fb23ca25ed753ceb4a425958bacfb57334ac3
+  SkiaLayout: e4919377e920b8184faaea47dd9bea519e0073b2
   Yoga: cc155241ea30670878e270d52d74cf29487c4bbb
 
 PODFILE CHECKSUM: 0fbe20a275a43af412e9867d6b3537bb9bd64f0b
